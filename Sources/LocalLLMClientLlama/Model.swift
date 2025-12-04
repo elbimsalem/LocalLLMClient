@@ -11,11 +11,9 @@ final class Model {
         llama_model_get_vocab(model)
     }
 
-    init(url: URL) throws(LLMError) {
+    init(url: URL, nGpuLayers: Int32 = 0) throws(LLMError) {
         var model_params = llama_model_default_params()
-#if targetEnvironment(simulator)
-        model_params.n_gpu_layers = 0
-#endif
+        model_params.n_gpu_layers = nGpuLayers
         model_params.use_mmap = true
 
         guard let model = llama_model_load_from_file(url.path(), model_params) else {

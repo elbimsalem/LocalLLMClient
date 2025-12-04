@@ -17,6 +17,7 @@ public extension LlamaClient {
         ///   - typicalP: Limits sampling based on typical probability. Default is `1`.
         ///   - penaltyLastN: The number of recent tokens to consider for penalty. Default is `64`.
         ///   - penaltyRepeat: The penalty factor for repeating tokens. Default is `1.1`.
+        ///   - nGpuLayers: The number of layers to offload to GPU. `0` means CPU-only inference. Default is `0`.
         ///   - options: Additional options for the Llama client.
         public init(
             context: Int = 2048,
@@ -29,6 +30,7 @@ public extension LlamaClient {
             typicalP: Float = 1,
             penaltyLastN: Int = 64,
             penaltyRepeat: Float = 1.1,
+            nGpuLayers: Int32 = 0,
             options: Options = .init()
         ) {
             self.context = context
@@ -41,6 +43,7 @@ public extension LlamaClient {
             self.typicalP = typicalP
             self.penaltyLastN = penaltyLastN
             self.penaltyRepeat = penaltyRepeat
+            self.nGpuLayers = nGpuLayers
             self.options = options
         }
         
@@ -64,6 +67,8 @@ public extension LlamaClient {
         public var penaltyLastN: Int
         /// The penalty factor for repeating tokens.
         public var penaltyRepeat: Float
+        /// The number of layers to offload to GPU. `0` means CPU-only inference.
+        public var nGpuLayers: Int32
 
         /// Additional options for the Llama client.
         public var options: Options
